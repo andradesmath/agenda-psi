@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { exigirUsuario } from '@/lib/supabase-server'
 import { dataISO, fmtHora, rotuloDia } from '@/lib/format'
-import { linkWhatsApp, textoLembrete } from '@/lib/wame'
 import { rotuloEntrega } from '@/lib/lembretes'
 import { SubmitButton } from '@/components/SubmitButton'
 import { criarAgendamento, mudarStatus, lembreteAgora } from './actions'
@@ -108,15 +107,7 @@ export default async function Agenda(props: { searchParams: Promise<{ erro?: str
           <h2 className={`dia ${dia === hojeISO ? 'hoje' : ''}`}>{rotuloDia(itens[0].inicio, hojeISO)}</h2>
           <ul className="lista">
             {itens.map((a: any) => {
-              // Atalho manual (sem API da Meta): abre o WhatsApp da psicóloga com o texto pronto.
               const pendente = a.status === 'pendente'
-              const wa = pendente && a.paciente?.consentimento_whatsapp
-                ? linkWhatsApp(a.paciente.telefone, textoLembrete({
-                    paciente: a.paciente.nome,
-                    profissional: process.env.PROFISSIONAL_NOME ?? 'seu(sua) psicólogo(a)',
-                    inicio: new Date(a.inicio),
-                  }))
-                : null
               const falhou = a.entrega?.classe === 'wa-falhou'
               return (
                 <li key={a.id} className={`sessao ${a.status}`}>
@@ -129,12 +120,11 @@ export default async function Agenda(props: { searchParams: Promise<{ erro?: str
                     </div>
                   </div>
                   <div className="acoes">
-                    {wa && <a className="btnlink" href={wa} target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>}
                     {pendente && <Botao id={a.id} status="confirmado" rotulo="Confirmar" classe="mini" />}
                     {a.status === 'confirmado' && <Botao id={a.id} status="realizado" rotulo="Marcar realizada" classe="mini" />}
                   </div>
                   {falhou && a.entrega?.erro && (
-                    <p className="erroenvio">{String(a.entrega.erro).slice(0, 110).replace(/[.\s]+$/, '')}. Use "Abrir no WhatsApp".</p>
+                    <p className="erroenvio">{String(a.entrega.erro).slice(0, 110).replace(/[.\s]+$/, '')}. Use "Mais ações" &gt; "Enviar lembrete agora" para tentar de novo.</p>
                   )}
                   <details className="mais">
                     <summary>Mais ações</summary>

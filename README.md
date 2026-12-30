@@ -48,7 +48,7 @@ Next.js 16 (App Router) + Supabase (Postgres, Auth, RLS) + Vercel + WhatsApp Clo
 | Até 24h antes (cron horário) | `lembrete` | Só se ainda pendente; adiado 12h se o pedido ao agendar acabou de sair |
 | N h antes (padrão 3; 0 desliga) | `lembrete2` | Só se ainda pendente e se passaram ≥2h do pedido anterior |
 Botão "Enviar lembrete" na Agenda = envio manual (reenvia mesmo se já saiu).
-**Status de entrega:** a API da Meta só responde "aceitei". Falhas (ex.: 130497, país restrito) chegam depois no webhook (`statuses`, mesmo campo `messages`) e aparecem na Agenda. Falha de entrega **não** reenvia sozinha; use "Abrir no WhatsApp".
+**Status de entrega:** a API da Meta só responde "aceitei". Falhas (ex.: 130497, país restrito) chegam depois no webhook (`statuses`, mesmo campo `messages`) e aparecem na Agenda. Falha de entrega **não** reenvia sozinha; use "Mais ações" > "Enviar lembrete agora".
 
 ## Migração (banco já criado)
 Rodar `supabase/migrations/2026-12-29_status_e_lembretes.sql` no SQL Editor (seguro repetir). Banco novo: `schema.sql` já inclui tudo.
@@ -62,7 +62,6 @@ Rodar `supabase/migrations/2026-12-29_status_e_lembretes.sql` no SQL Editor (seg
   ```
   Exige `WA_APP_SECRET` no `.env.local` (em dev vale qualquer texto) e o servidor rodando. O status muda no banco; a resposta em texto aparece no terminal (com `WA_DRY_RUN=1`). O UUID está na tabela `agendamento` do Supabase.
 - **Simular status de entrega**: `npm run sim:webhook -- status <WAMID> <sent|delivered|read|failed>`. O WAMID está em `notificacao.wa_message_id` (só existe com envio real, não em `WA_DRY_RUN`).
-- **Botão "Abrir no WhatsApp"** na Agenda: abre o WhatsApp da psicóloga com a mensagem pronta (sem API da Meta, sem botões; o paciente responde em texto e a atualização de status é manual). Só aparece para sessão pendente de paciente com consentimento.
 
 ## Testes
 - Unitários (slots, telefone, cripto): `npm test`.

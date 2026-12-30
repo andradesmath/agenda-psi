@@ -1,23 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { linkWhatsApp, textoLembrete } from '../src/lib/wame'
 import { enviarLembrete, assinaturaValida } from '../src/lib/whatsapp'
 import { assinar, montarEventoBotao } from '../src/lib/wa-sim'
 
 const inicio = new Date('2026-12-24T23:59:00-03:00')
-
-test('texto do lembrete: primeiro nome, data e hora no fuso do consultório', () => {
-  const t = textoLembrete({ paciente: 'Ana Souza Lima', profissional: 'Gilma Chaves', inicio })
-  assert.match(t, /Olá, Ana!/)
-  assert.match(t, /24\/12\/2026 às 23:59/)
-  assert.doesNotMatch(t, /remarcar/)
-})
-
-test('link wa.me: normaliza telefone BR e codifica o texto', () => {
-  assert.equal(linkWhatsApp('(77) 99849-3432', 'oi & tchau'), 'https://wa.me/5577998493432?text=oi%20%26%20tchau')
-  assert.equal(linkWhatsApp('5577998493432', 'x'), 'https://wa.me/5577998493432?text=x')
-  assert.equal(linkWhatsApp('123', 'x'), null)
-})
 
 test('WA_DRY_RUN=1: não chama a Meta e devolve id simulado', async () => {
   const antes = { fetch: globalThis.fetch, log: console.log, env: process.env.WA_DRY_RUN }
