@@ -7,9 +7,14 @@ export const runtime = 'nodejs'
 // GET: handshake de verificação quando você cadastra a URL no painel da Meta.
 export async function GET(req: Request) {
   const p = new URL(req.url).searchParams
-  if (p.get('hub.mode') === 'subscribe' && p.get('hub.verify_token') === process.env.WA_VERIFY_TOKEN) {
+  // trim: valor colado no painel com espaço ou quebra de linha (CRLF do Windows) não pode invalidar o handshake.
+  const esperado = (process.env.WA_VERIFY_TOKEN ?? '').trim()
+  const recebido = (p.get('hub.verify_token') ?? '').trim()
+  if (p.get('hub.mode') === 'subscribe' && esperado !== '' && recebido === esperado) {
     return new Response(p.get('hub.challenge') ?? '', { status: 200 })
   }
+  // Diagnóstico sem expor segredo: só tamanhos.
+  console.warn('webhook GET recusado', { modo: p.get('hub.mode'), tamanhoRecebido: recebido.length, tamanhoConfigurado: esperado.length })
   return new Response('forbidden', { status: 403 })
 }
 
