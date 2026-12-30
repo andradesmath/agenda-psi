@@ -34,10 +34,12 @@ async function chamar(body: object): Promise<string> {
 // Template com 2 botões de resposta rápida. O id do agendamento viaja no payload do botão,
 // então o webhook sabe QUAL agendamento foi respondido sem depender de texto livre.
 // Template "confirmacao_agenda" (categoria UTILITY, pt_BR), corpo a submeter na Meta:
-//   Olá, {{1}}! Seu agendamento com {{2}} precisa de confirmação:
-//   Data: {{3}}
-//   Hora: {{4}}
+//   Olá, {{1}}! Seu agendamento com Gilma Chaves, Psicoterapeuta EMDR e Brainspotting e
+//   Especialista em Saúde Mental, CRP 03/13116, precisa de confirmação:
+//   Data: {{2}}
+//   Hora: {{3}}
 //   Por gentileza, confirme esse horário.
+// (o nome/título da profissional é texto fixo do template; `profissional` não vai como parâmetro)
 // Botões: [Confirmar] [Cancelar]  (tipo Quick reply)
 export function enviarLembrete(p: {
   telefone: string; paciente: string; profissional: string
@@ -54,7 +56,7 @@ export function enviarLembrete(p: {
       name: process.env.WA_TEMPLATE_NAME ?? 'confirmacao_agenda',
       language: { code: 'pt_BR' },
       components: [
-        { type: 'body', parameters: [txt(p.paciente), txt(p.profissional), txt(data), txt(hora)] },
+        { type: 'body', parameters: [txt(p.paciente), txt(data), txt(hora)] },
         { type: 'button', sub_type: 'quick_reply', index: '0',
           parameters: [{ type: 'payload', payload: `c:${p.agendamentoId}` }] },
         { type: 'button', sub_type: 'quick_reply', index: '1',

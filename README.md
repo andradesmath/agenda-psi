@@ -18,12 +18,12 @@ Next.js 16 (App Router) + Supabase (Postgres, Auth, RLS) + Vercel + WhatsApp Clo
 3. **Vercel**: importar o repositório, colar as variáveis do `.env.example`, deploy.
 4. **Configurações** (no app): duração da sessão e lembretes.
 5. **Meta (WhatsApp)**: app Business > WhatsApp > número de teste ou real. Criar usuário do sistema e token permanente (`WA_ACCESS_TOKEN`). Copiar `WA_PHONE_NUMBER_ID` e o App Secret (`WA_APP_SECRET`).
-   - **Template** `confirmacao_agenda`, categoria *Utility*, idioma pt_BR. Corpo (4 variáveis, nesta ordem):
+   - **Template** `confirmacao_agenda`, categoria *Utility*, idioma pt_BR. Corpo (3 variáveis; nome e título da profissional são texto fixo):
      ```
-     Olá, {{1}}! Seu agendamento com {{2}} precisa de confirmação:
+     Olá, {{1}}! Seu agendamento com Gilma Chaves, Psicoterapeuta EMDR e Brainspotting e Especialista em Saúde Mental, CRP 03/13116, precisa de confirmação:
 
-     Data: {{3}}
-     Hora: {{4}}
+     Data: {{2}}
+     Hora: {{3}}
 
      Por gentileza, confirme esse horário.
      ```
