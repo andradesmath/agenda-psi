@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Política de Privacidade · Gilma Chaves',
@@ -61,7 +62,7 @@ export default function Privacidade() {
         <p>
           Você pode pedir confirmação do tratamento, acesso, correção, anonimização ou eliminação de
           dados (quando cabível), portabilidade e informação sobre compartilhamento, além de revogar
-          o consentimento. Pedidos de exclusão de dados: use o contato abaixo; respondemos em prazo
+          o consentimento. Pedidos de exclusão de dados: veja a página <Link href="/exclusao-de-dados">Exclusão de dados</Link> ou use o contato abaixo; respondemos em prazo
           razoável, ressalvadas as obrigações legais de guarda do prontuário.
         </p>
 

@@ -5,7 +5,7 @@ type CookieParaGravar = { name: string; value: string; options: CookieOptions }
 
 // Rotas sem sessão: login, agendamento público e as rotas de máquina
 // (webhook valida HMAC; cron valida Bearer).
-const PUBLICAS = ['/login', '/privacidade', '/api/whatsapp', '/api/cron']
+const PUBLICAS = ['/login', '/privacidade', '/exclusao-de-dados', '/api/whatsapp', '/api/cron']
 
 export async function proxy(req: NextRequest) {
   if (PUBLICAS.some((p) => req.nextUrl.pathname.startsWith(p))) return NextResponse.next()
