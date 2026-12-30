@@ -90,7 +90,7 @@ export function descreverResultado(r: ResultadoAoAgendar): string {
   if (typeof r === 'object') return ` Pedido de confirmação não enviado (${r.falhou.slice(0, 100)}).`
   switch (r) {
     case 'enviado': return ' Pedido de confirmação enviado por WhatsApp.'
-    case 'simulado': return ' Confirmação simulada (WA_DRY_RUN): veja o terminal.'
+    case 'simulado': return ' Confirmação simulada (WA_DRY_RUN): nada foi enviado.'
     case 'sem_consentimento': return ' Sem consentimento de WhatsApp: nenhuma mensagem enviada.'
     default: return ''
   }

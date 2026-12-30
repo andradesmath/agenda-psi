@@ -63,6 +63,6 @@ export async function lembreteAgora(fd: FormData) {
   if (!r.ok) return volta('erro', 'Falha no envio: ' + r.erro.slice(0, 120))
   revalidatePath('/agenda')
   return volta('ok', r.simulado
-    ? 'Simulado (WA_DRY_RUN): a mensagem apareceu no terminal do npm run dev'
+    ? 'Simulado (WA_DRY_RUN): nada foi enviado ao paciente'
     : 'Lembrete enviado. O status de entrega aparece aqui em instantes.')
 }
